@@ -56,7 +56,15 @@ async function getBotResponse(input) {
             throw new Error('Server error');
         }
         const data = await response.json();
-        return `${data.response}`;
+        // Format the bot reply with risk level, precaution, and questions
+        let reply = `<strong>Risk Level:</strong> ${data.risk_level}<br>`;
+        reply += `<strong>Precaution:</strong> ${data.precaution}<br>`;
+        reply += `<strong>Questions for you:</strong><ul>`;
+        for (const q of data.questions) {
+            reply += `<li>${q}</li>`;
+        }
+        reply += `</ul>`;
+        return reply;
     } catch (error) {
         return 'Sorry, there was a problem connecting to the assessment service. Please try again later.';
     }
@@ -73,7 +81,7 @@ chatForm.addEventListener('submit', async function(e) {
     // Remove the 'Typing...' message
     const typingMsg = chatWindow.querySelector('.message.bot:last-child .bubble.bot');
     if (typingMsg && typingMsg.textContent === 'Typing...') {
-        typingMsg.textContent = botReply;
+        typingMsg.innerHTML = botReply;
     } else {
         addMessage(botReply, 'bot');
     }
@@ -81,4 +89,4 @@ chatForm.addEventListener('submit', async function(e) {
 });
 
 // Initial bot greeting
-addMessage('Hello! I am your symptom assessment assistant. Please describe your symptoms, and I will suggest possible conditions and guide you to appropriate healthcare services. I do not provide medical diagnosis.', 'bot');
+addMessage('Haanji.. kya dikkat hogyiii??', 'bot');

@@ -1,6 +1,6 @@
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6fb;
+    background: #f5e6c8; /* dark cream */
     margin: 0;
     padding: 0;
 }
@@ -8,7 +8,7 @@ body {
 .chatbot-container {
     max-width: 400px;
     margin: 40px auto;
-    background: #fff;
+    background: #fbeec1; /* cream */
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     padding: 24px;
@@ -26,7 +26,7 @@ h1 {
     border: 1px solid #e0e0e0;
     border-radius: 6px;
     padding: 12px;
-    background: #f9fafc;
+    background: #fffde4; /* light cream */
     margin-bottom: 16px;
 }
 
